@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Huddle — Home</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { theme: { extend: { fontFamily: { sans: ['Poppins', 'Inter', 'ui-sans-serif', 'system-ui'] }, colors: { brand: { 500: '#7c3aed', 600: '#6d28d9' } } } } };</script>
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js" defer></script>
+</head>
+
+<body class="antialiased bg-gray-50 text-gray-900">
+  <header class="bg-white border-b">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-3">
+        <div class="h-10 w-10 rounded-lg bg-brand-500 text-white flex items-center justify-center font-bold">Hu</div>
+        <div class="text-lg font-semibold">Huddle</div>
+      </a>
+      <nav class="flex items-center gap-4">
+        <a id="authLink" href="login.html" class="px-4 py-2 rounded-full border hover:bg-gray-50">Sign in</a>
+        <a id="logoutLink" href="#" class="px-4 py-2 rounded-full border hover:bg-gray-50 hidden">Logout</a>
+      </nav>
+    </div>
+  </header>
+  <main class="max-w-7xl mx-auto px-6 py-16">
+    <section class="grid lg:grid-cols-2 gap-12 items-center">
+      <div>
+        <h1 class="text-5xl md:text-6xl font-extrabold leading-tight">Host, Connect, <br /> Celebrate: Your <br />
+          Events, Our Platform!</h1>
+        <p class="mt-6 text-lg text-gray-600 max-w-xl">Book and learn helpful tips from 3,168+ mentors in world-class
+          companies with our global community.</p>
+        <div class="flex space-x-4 mt-8">
+          <a href="events.html"
+            class="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-brand-600 text-white hover:opacity-90">Explore
+            Event</a>
+          <a href="organize.html"
+            class="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-brand-600 text-white hover:opacity-90">Host
+            Event</a>
+        </div>
+      </div>
+      <div class="relative">
+        <div class="grid grid-cols-3 gap-4 items-center justify-center">
+          <div class="col-span-2 row-span-1 flex flex-col gap-4 items-end">
+            <img src="assets/img/Team with hands together after competition.jpg"
+              class="rounded-full w-32 h-32 object-cover shadow-lg" />
+            <img src="assets/img/Premium Vector _ 3Digital handshake on blue….jpg"
+              class="rounded-full w-24 h-24 object-cover shadow-lg" />
+          </div>
+          <div class="col-span-1 flex flex-col gap-4 items-start">
+            <img src="assets/img/Silhouette Dance Party Art background.jpg"
+              class="rounded-full w-20 h-20 object-cover shadow-lg" />
+            <img src="assets/img/Scientist Analyzing Specimens_ A focused scientist….jpg"
+              class="rounded-full w-24 h-24 object-cover shadow-lg" />
+          </div>
+        </div>
+        <div class="absolute -top-4 right-8 bg-black text-white px-3 py-1 rounded-full">❤</div>
+      </div>
+    </section>
+  </main>
+  <section class="bg-white py-12 border-t">
+    <div class="max-w-7xl mx-auto px-6">
+      <h2 class="text-3xl font-extrabold">Trust by<br />Thousands of Events</h2>
+      <div class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
+        <div class="pr-6">
+          <div class="flex gap-4 mb-4">
+            <div class="relative flex-1">
+              <input id="searchInput" class="w-full rounded-full border py-3 px-5 bg-gray-50 placeholder-gray-400"
+                placeholder="Search title..." />
+              <span class="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400">🔍</span>
+            </div>
+            <div>
+              <select id="categorySelect" class="rounded-full border px-4 py-2">
+                <option value="all">All</option>
+                <option value="tech">Tech</option>
+                <option value="design">Design</option>
+                <option value="cultural">Cultural</option>
+                <option value="sports">Sports</option>
+                <option value="finance">Finance</option>
+                <option value="entrepreneurship">Entrepreneurship</option>
+                <option value="environment">Environment</option>
+                <option value="workshops">Workshops</option>
+                <option value="competitions">Competitions</option>
+                <option value="festivals">Festivals</option>
+                <option value="other">Other</option>
+              </select>
+
+            </div>
+          </div>
+          <div id="eventsGrid" class="space-y-4"></div>
+          <p id="emptyState" class="hidden bg-gray-100 p-8 rounded-lg text-center text-gray-700">No Events Found
+          <div class="text-sm text-gray-500">Come back later</div><br /></p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <footer class="border-t mt-12 bg-white">
+    <div class="max-w-7xl mx-auto px-6 py-6 flex items-center justify-between">
+      <div class="flex items-center gap-3"><img src="assets/img/logo.png" class="w-8 h-8" />
+        <div>Huddle</div>
+      </div>
+      <div class="text-sm text-gray-600">2025 Huddle. All Rights reserved.</div>
+    </div>
+  </footer>
+  <script type="module" src="assets/js/app.js" defer></script>
+  <script src="data/events.js" defer></script>
+  <script type="module" src="assets/js/events-page.js" defer></script>
+</body>
+
+</html>

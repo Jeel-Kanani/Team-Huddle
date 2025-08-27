@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Huddle — Profile</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { theme: { extend: { fontFamily: { sans: ['Poppins', 'Inter', 'ui-sans-serif', 'system-ui'] }, colors: { brand: { 500: '#7c3aed', 600: '#6d28d9' } } } } };</script>
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+</head>
+
+<body class="antialiased bg-gray-50 text-gray-900">
+  <header class="bg-white border-b">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+        <a href="index.html" class="flex items-center gap-3">
+            <div class="h-10 w-10 rounded-lg bg-brand-500 text-white flex items-center justify-center font-bold">Hu</div>
+            <div class="text-lg font-semibold">Huddle</div>
+        </a>
+        <nav class="flex items-center gap-4">
+            <a id="authLink" href="login.html" class="px-4 py-2 rounded-full border hover:bg-gray-50">Sign in</a>
+            <a id="logoutLink" href="#" class="px-4 py-2 rounded-full border hover:bg-gray-50 hidden">Logout</a>
+        </nav>
+    </div>
+  </header>
+  <main class="max-w-4xl mx-auto px-6 py-10">
+    <div id="profileCard" class="bg-white p-6 rounded-lg shadow">Loading profile...</div>
+    <h2 class="mt-8 text-xl font-semibold">Events you organized</h2>
+    <ul id="organizedList" class="mt-4 grid sm:grid-cols-2 gap-4"></ul>
+  </main>
+  <script src="data/events.js"></script>
+  <script type="module" src="assets/js/profile.js"></script>
+  <script type="module" src="assets/js/app.js"></script>
+</body>
+
+</html>

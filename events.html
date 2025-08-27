@@ -1,0 +1,33 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Huddle — Events</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>tailwind.config = { theme: { extend: { fontFamily: { sans: ['Poppins','Inter','ui-sans-serif','system-ui'] }, colors: { brand: { 500: '#7c3aed', 600:'#6d28d9' } } } } };</script>
+<link rel="stylesheet" href="assets/css/styles.css" />
+<link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+<script src="https://unpkg.com/leaflet/dist/leaflet.js" defer></script>
+</head><body class="antialiased bg-gray-50 text-gray-900">
+<header class="bg-white border-b">
+  <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+    <a href="index.html" class="flex items-center gap-3"><div class="h-10 w-10 rounded-lg bg-brand-500 text-white flex items-center justify-center font-bold">Hu</div><div class="text-lg font-semibold">Huddle</div></a>
+    <nav class="flex items-center gap-4">
+      <a id="authLink" href="login.html" class="px-4 py-2 rounded-full border hover:bg-gray-50">Sign in</a>
+      <a id="logoutLink" href="#" class="px-4 py-2 rounded-full border hover:bg-gray-50 hidden">Logout</a>
+    </nav>
+  </div>
+</header>
+<main class="max-w-7xl mx-auto px-6 py-10">
+  <h1 class="text-4xl font-extrabold mb-6">Trust by<br/>Thousands of Events</h1>
+  <div class="flex gap-4 mb-6">
+    <input id="searchInputEvents" class="flex-1 rounded-full border py-3 px-5 bg-gray-50" placeholder="Search title..." />
+    <select id="categorySelectEvents" class="rounded-full border py-3 px-5 bg-gray-50"><option value="all">Category</option><option value="tech">Tech</option></select>
+  </div>
+  <div id="eventsGridPage" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+  <p id="emptyStatePage" class="hidden bg-gray-100 p-8 rounded-lg text-center text-gray-700">No Events Found</p>
+</main>
+<footer class="border-t bg-white"><div class="max-w-7xl mx-auto px-6 py-6 text-sm text-gray-600">2025 Huddle. All Rights reserved.</div></footer>
+<script src="data/events.js" defer></script>
+<script type="module" src="assets/js/events-page.js" defer></script>
+<script type="module" src="assets/js/app.js" defer></script>
+</body></html>

@@ -1,0 +1,5 @@
+/* Dotted background like screenshot */
+body { background-image: radial-gradient(#e9edf0 1px, transparent 1px); background-size: 20px 20px; }
+/* small card shadow */
+.shadow-lg { box-shadow: 0 10px 30px rgba(2,6,23,0.08); }
+.rounded-full-input { border-radius: 9999px; }

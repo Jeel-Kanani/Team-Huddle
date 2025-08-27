@@ -1,0 +1,37 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Huddle — Register</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>tailwind.config = { theme: { extend: { fontFamily: { sans: ['Poppins','Inter','ui-sans-serif','system-ui'] }, colors: { brand: { 500: '#7c3aed', 600:'#6d28d9' } } } } };</script>
+<link rel="stylesheet" href="assets/css/styles.css" />
+<link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+</head><body class="antialiased bg-gray-50 text-gray-900">
+<header class="bg-white border-b">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-3">
+        <div class="h-10 w-10 rounded-lg bg-brand-500 text-white flex items-center justify-center font-bold">Hu</div>
+        <div class="text-lg font-semibold">Huddle</div>
+      </a>
+      <nav class="flex items-center gap-4">
+        <a id="authLink" href="login.html" class="px-4 py-2 rounded-full border hover:bg-gray-50">Sign in</a>
+        <a id="logoutLink" href="#" class="px-4 py-2 rounded-full border hover:bg-gray-50 hidden">Logout</a>
+      </nav>
+    </div>
+</header>
+<main class="max-w-md mx-auto px-6 py-12">
+  <div class="bg-white p-6 rounded-xl shadow-lg">
+    <h2 class="text-xl font-semibold mb-4">Organize account</h2>
+    <form id="registerForm" class="space-y-3">
+      <input id="name" placeholder="Full name" class="w-full rounded-lg border px-4 py-2" required />
+      <input id="regEmail" type="email" placeholder="Email" class="w-full rounded-lg border px-4 py-2" required />
+      <input id="regPassword" type="password" placeholder="Password (min 6)" class="w-full rounded-lg border px-4 py-2" required />
+      <button type="submit" class="w-full rounded-lg bg-brand-500 text-white py-3 font-semibold">Register</button>
+    </form>
+    <p id="regMsg" class="text-sm text-red-500 mt-2"></p>
+  </div>
+</main>
+<script type="module" src="assets/js/auth.js"></script>
+<script type="module" src="assets/js/app.js"></script>
+</body></html>
